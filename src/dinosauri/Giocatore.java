@@ -22,8 +22,13 @@ public class Giocatore {
         return cartaLanciata;
     }
     
+    public int getNumCarte(){
+        return carteInMano.getSize();
+    }
+    
     public int getPunteggi(){
         carteInMano.calcolaPunteggi();
         return punteggi;
     }
+    
 }

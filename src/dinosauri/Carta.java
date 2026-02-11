@@ -17,6 +17,10 @@ public class Carta {
         punteggi = assegnaPunteggi();
     }
     
+    public String getColore(){
+        return colore;
+    }
+    
     public int assegnaPunteggi(){
         if(colore.equals("Rosso")){
             return 5;

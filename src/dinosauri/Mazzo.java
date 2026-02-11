@@ -36,4 +36,8 @@ public class Mazzo {
         }
         return p;
     }
+    
+    public int getSize(){
+        return carte.size();
+    }
 }

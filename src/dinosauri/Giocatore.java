@@ -11,15 +11,30 @@ package dinosauri;
 public class Giocatore {
     private int punteggi;
     private Mazzo carteInMano;
+    private Mazzo carteVinte;
     
     public Giocatore(){
         carteInMano = new Mazzo();
+        carteVinte = new Mazzo();
     }
     
+    /*
+    * @methon addCarta per distribuzione delle carte
+    */
     public void addCarta(Carta c){
         carteInMano.addCarta(c);
     }
     
+    /*
+    * @methon addCartaVinta per aggiungere la carta vinta dal giocatore
+    */
+    public void addCartaVinta(Carta c){
+        carteVinte.addCarta(c);
+    }
+    
+    /*
+    * @methon lanciaCarta restituisce la prima carta del mazzo e rimuove dal mazzo
+    */
     public Carta lanciaCarta(){
         Carta cartaLanciata = carteInMano.getPrimaCarta();
         carteInMano.removePrimaCarta();
@@ -31,7 +46,7 @@ public class Giocatore {
     }
     
     public int getPunteggi(){
-        punteggi = carteInMano.calcolaPunteggi();
+        punteggi = carteVinte.calcolaPunteggi();
         return punteggi;
     }
     

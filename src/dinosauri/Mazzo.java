@@ -26,10 +26,7 @@ public class Mazzo {
     }
     
     public Carta getPrimaCarta(){
-        if(carte.get(0) != null){
-            return carte.get(0);
-        }
-        return null;
+        return carte.get(0);
     }
     
     public int calcolaPunteggi(){

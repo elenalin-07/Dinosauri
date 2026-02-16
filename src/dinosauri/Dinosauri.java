@@ -14,6 +14,7 @@ public class Dinosauri {
 
     /**
      * @param args the command line arguments
+     * @throws IOException se il file non esiste
      */
     public static void main(String[] args) throws IOException {
         Giocatore g1 = new Giocatore();
@@ -23,8 +24,8 @@ public class Dinosauri {
         
         gioco.distribuzioneCarte();
         
-        boolean ris = true;
-        while(ris){
+        boolean ris = false;
+        while(!ris){
             ris = gioco.start();
         }
     }

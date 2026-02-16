@@ -16,6 +16,7 @@ public class Gestore {
     private String filePath;
     private FileManager fm;
     private Giocatore c1, c2;
+    private int nr;
     
     public Gestore(String f, Giocatore c1, Giocatore c2){
         filePath = f;
@@ -23,21 +24,37 @@ public class Gestore {
         this.c1 = c1;
         this.c2 = c2;
         carteUscite = new Mazzo();
+        nr = 1;
     }
     
+    /*
+    * @methon addCarte aggiunge le carte uscite al giocatore con il punteggio piu' alto
+    * @param g giocatore con il punteggio piu' alto
+    */
     public void addCarte(Giocatore g){
-        for(int i = 0; i < carteUscite.getSize(); i++){
-            g.addCarta(carteUscite.getPrimaCarta());
-            carteUscite.removePrimaCarta();
+        int size = carteUscite.getSize();
+        if(carteUscite.getSize() > 0){
+            for(int i = 0; i < size; i++){
+                g.addCartaVinta(carteUscite.getPrimaCarta());
+                carteUscite.removePrimaCarta();
+            }
         }
     }
     
+    /* 
+    * @methon strat simulazione del gioco
+    */
     public boolean start(){
+        System.out.println("ruolo " + nr);
         Carta cg1 = c1.lanciaCarta();
         System.out.println("giocatore 1: " + cg1.getColore());
         
+        carteUscite.addCarta(cg1);
+                
         Carta cg2 = c2.lanciaCarta();
         System.out.println("giocatore 2: " + cg2.getColore());
+        
+        carteUscite.addCarta(cg2);
         
         Carta ris = checkPunteggi(cg1, cg2);
         if(ris != null){
@@ -54,7 +71,7 @@ public class Gestore {
             System.out.println("pari");
         }
         
-        System.out.println("\npunteggi:\ngiocatore1: " + c1.getPunteggi() + "\ngiocatore: " + c2.getPunteggi());
+        System.out.println("\npunteggi:\ngiocatore1: " + c1.getPunteggi() + "\ngiocatore: " + c2.getPunteggi() + "\n");
         
         if(checkNumCarte()){
             if(c1.getPunteggi() < c2.getPunteggi()){
@@ -66,11 +83,15 @@ public class Gestore {
             else{
                 System.out.println("parita'");
             }
+            return true;
         }
         
-        return true;
+        nr++;
+        return false;
     }
-    
+    /*
+    * @methon checkNumCarte controlla se le carte in mano sono finite
+    */
     public boolean checkNumCarte(){
         if(c1.getNumCarte() == 0 || c2.getNumCarte() == 0){
             return true;
@@ -79,6 +100,10 @@ public class Gestore {
         return false;
     }
     
+    /*
+    * @param c1 carta lanciata dal giocatore 1
+    * @param c2 carta lanciata dal giocatore 2
+    */
     public Carta checkPunteggi(Carta c1, Carta c2){
         if(c1.getPunteggi() < c2.getPunteggi()){
             return c2;
@@ -89,6 +114,9 @@ public class Gestore {
         return null;
     }
     
+    /*
+    * @throw IOException se il file non esiste
+    */
     public void distribuzioneCarte() throws IOException{
         ArrayList<String> carte = fm.readFile();
         Carta c;

@@ -21,6 +21,9 @@ public class FileManager {
         filePath = f;
     }
     
+    /*
+    * @throws FileNotFoundException, IOException se il file non esiste o non trovato
+    */
     public ArrayList<String> readFile() throws FileNotFoundException, IOException{
         ArrayList<String> lines = new ArrayList<>();
         try(BufferedReader reader = new BufferedReader(new FileReader(filePath))){

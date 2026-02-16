@@ -22,6 +22,7 @@ public class Gestore {
         fm = new FileManager(filePath);
         this.c1 = c1;
         this.c2 = c2;
+        carteUscite = new Mazzo();
     }
     
     public void addCarte(Giocatore g){
@@ -39,43 +40,43 @@ public class Gestore {
         System.out.println("giocatore 2: " + cg2.getColore());
         
         Carta ris = checkPunteggi(cg1, cg2);
-        if(ris.equals(cg1)){
-            System.out.println("la carta del giocatore 1 ha il punteggio maggiore");
-            addCarte(c1);
-        }
-        else if(ris.equals(cg2)){
-            System.out.println("la carta del giocatore 2 ha il punteggio maggiore");
-            addCarte(c2);
+        if(ris != null){
+            if(ris.equals(cg1)){
+                System.out.println("la carta del giocatore 1 ha il punteggio maggiore");
+                addCarte(c1);
+            }
+            else if(ris.equals(cg2)){
+                System.out.println("la carta del giocatore 2 ha il punteggio maggiore");
+                addCarte(c2);
+            }
         }
         else{
             System.out.println("pari");
         }
         
-        System.out.println("/npunteggi:/ngiocatore1: " + c1.getPunteggi() + "/ngiocatore: " + c2.getPunteggi());
+        System.out.println("\npunteggi:\ngiocatore1: " + c1.getPunteggi() + "\ngiocatore: " + c2.getPunteggi());
         
-        Giocatore v = checkNumCarte();
-        if(v.equals(c1)){
-            System.out.println("giocatore 1 ha vinto");
-            return false;
-        }
-        else if(v.equals(c2)){
-            System.out.println("giocatore 2 ha vinto");
-            return false;
+        if(checkNumCarte()){
+            if(c1.getPunteggi() < c2.getPunteggi()){
+                System.out.println("giocatore 2 ha vinto");
+            }
+            else if(c1.getPunteggi() > c2.getPunteggi()){
+                System.out.println("giocatore 1 ha vinto");
+            }
+            else{
+                System.out.println("parita'");
+            }
         }
         
         return true;
     }
     
-    public Giocatore checkNumCarte(){
-        if(c1.getNumCarte() == 0 && c2.getNumCarte() == 0){
-            return null;
+    public boolean checkNumCarte(){
+        if(c1.getNumCarte() == 0 || c2.getNumCarte() == 0){
+            return true;
         }
-        else{
-            if(c1.getNumCarte() == 0){
-                return c2;
-            }
-        }
-        return c2;
+        
+        return false;
     }
     
     public Carta checkPunteggi(Carta c1, Carta c2){

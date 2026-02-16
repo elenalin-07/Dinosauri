@@ -12,6 +12,10 @@ public class Giocatore {
     private int punteggi;
     private Mazzo carteInMano;
     
+    public Giocatore(){
+        carteInMano = new Mazzo();
+    }
+    
     public void addCarta(Carta c){
         carteInMano.addCarta(c);
     }
@@ -27,7 +31,7 @@ public class Giocatore {
     }
     
     public int getPunteggi(){
-        carteInMano.calcolaPunteggi();
+        punteggi = carteInMano.calcolaPunteggi();
         return punteggi;
     }
     

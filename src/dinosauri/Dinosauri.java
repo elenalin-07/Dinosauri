@@ -24,6 +24,9 @@ public class Dinosauri {
         gioco.distribuzioneCarte();
         
         boolean ris = true;
+        while(ris){
+            ris = gioco.start();
+        }
     }
     
 }
